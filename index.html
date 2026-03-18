@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neobotix — Telegram-боты и AI-автоматизация</title>
+  <meta name="description" content="Создаём умных Telegram-ботов и n8n-автоматизации для бизнеса. AI-чатботы, генерация изображений, обменники, утилиты. Работаем 24/7." />
+  <meta name="keywords" content="telegram боты, автоматизация бизнеса, n8n, ai боты, чатбот, deepseek, разработка ботов telegram, telegram bot разработка" />
+  <meta property="og:title" content="Neobotix — Telegram-боты и AI-автоматизация" />
+  <meta property="og:description" content="Умные боты и автоматизации, которые работают 24/7" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050b18;
+      --bg2: #080f1f;
+      --bg-card: #0d1630;
+      --bg-card-h: #111d3a;
+      --blue: #3b82f6;
+      --blue-l: #60a5fa;
+      --purple: #8b5cf6;
+      --purple-l: #a78bfa;
+      --cyan: #06b6d4;
+      --grad: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --grad-text: linear-gradient(135deg, #60a5fa, #a78bfa);
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --border: rgba(59,130,246,0.15);
+      --border-h: rgba(139,92,246,0.5);
+      --radius: 16px;
+      --t: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--grad); border-radius: 3px; }
+
+    .grad-text {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .label-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-l);
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--text2);
+      max-width: 580px;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+
+    /* ===== LANG SWITCHER ===== */
+    .lang-sw {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(5,11,24,0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .lang-sw button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--t);
+      color: var(--text2);
+      background: transparent;
+    }
+
+    .lang-sw button.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(59,130,246,0.35);
+    }
+
+    .lang-sw button:not(.active):hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 16px 0;
+      transition: background var(--t), backdrop-filter var(--t);
+    }
+
+    header.scrolled {
+      background: rgba(5,11,24,0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-row { display: flex; align-items: center; justify-content: space-between; }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 36px; height: 36px;
+      background: var(--grad);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo .logo-text {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text2);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color var(--t), background var(--t);
+    }
+
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+    .nav-cta {
+      background: var(--grad) !important;
+      color: white !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 20px rgba(59,130,246,0.3);
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all var(--t);
+    }
+
+    .mob-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(5,11,24,0.97);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      z-index: 199;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mob-menu.open { display: flex; animation: fadeInDown 0.25s ease; }
+
+    .mob-menu a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text2);
+      transition: all var(--t);
+    }
+
+    .mob-menu a:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg { position: absolute; inset: 0; }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,0.7), transparent 65%);
+      top: -150px; left: -150px;
+    }
+
+    .orb2 {
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, rgba(139,92,246,0.7), transparent 65%);
+      bottom: -80px; right: -80px;
+      animation-delay: -3s;
+    }
+
+    .orb3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(6,182,212,0.4), transparent 65%);
+      top: 40%; left: 55%;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40% { transform: translate(25px,-25px) scale(1.06); }
+      70% { transform: translate(-15px,15px) scale(0.96); }
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    canvas#ptc { position: absolute; inset: 0; }
+
+    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.22);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue-l);
+      margin-bottom: 32px;
+      animation: fadeInDown 0.7s ease both;
+    }
+
+    .dot-green {
+      width: 7px; height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.3; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 6.5vw, 74px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: upIn 0.7s ease 0.15s forwards;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.2vw, 21px);
+      color: var(--text2);
+      margin-bottom: 40px;
+      max-width: 580px;
+      opacity: 0;
+      animation: upIn 0.7s ease 0.3s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: upIn 0.7s ease 0.45s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all var(--t);
+    }
+
+    .btn-main {
+      background: var(--grad);
+      color: white;
+      box-shadow: 0 4px 28px rgba(59,130,246,0.32);
+    }
+
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(59,130,246,0.48); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(59,130,246,0.35); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      opacity: 0;
+      animation: upIn 0.7s ease 0.6s forwards;
+    }
+
+    .stat-n {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-l { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+    @keyframes upIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .rv.on { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--bg2); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; }
+
+    .svc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: all var(--t);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity var(--t);
+    }
+
+    .svc-card:hover { transform: translateY(-6px); border-color: var(--border-h); box-shadow: 0 16px 48px rgba(139,92,246,0.15); }
+    .svc-card:hover::after { opacity: 0.04; }
+
+    .svc-icon {
+      width: 54px; height: 54px;
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.18);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 25px;
+      margin-bottom: 18px;
+      position: relative; z-index: 1;
+      transition: all var(--t);
+    }
+
+    .svc-card:hover .svc-icon { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.4); box-shadow: 0 0 18px rgba(59,130,246,0.2); }
+    .svc-title { font-size: 17px; font-weight: 700; margin-bottom: 9px; position: relative; z-index: 1; }
+    .svc-desc { font-size: 14px; color: var(--text2); line-height: 1.7; position: relative; z-index: 1; }
+
+    /* ===== PORTFOLIO ===== */
+    .port-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px; }
+
+    .port-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: all var(--t);
+      position: relative;
+    }
+
+    .port-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius) + 1px);
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity var(--t);
+      z-index: -1;
+    }
+
+    .port-card:hover { transform: translateY(-8px); box-shadow: 0 24px 64px rgba(59,130,246,0.14), 0 0 40px rgba(139,92,246,0.08); background: var(--bg-card-h); border-color: transparent; }
+    .port-card:hover::before { opacity: 1; }
+
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+
+    .cbadge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+      padding: 5px 12px; border-radius: 100px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: var(--blue-l);
+    }
+
+    .tg-dot {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tg-dot svg { width: 21px; height: 21px; fill: white; }
+    .card-name { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+    .card-desc { font-size: 14px; color: var(--text2); margin-bottom: 22px; line-height: 1.7; }
+
+    .feat-list { list-style: none; margin-bottom: 26px; display: flex; flex-direction: column; gap: 9px; }
+
+    .feat-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text2); }
+    .feat-list li .fi { color: var(--blue-l); font-size: 15px; line-height: 1.5; flex-shrink: 0; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.22);
+      color: var(--blue-l);
+      padding: 10px 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 600;
+      transition: all var(--t);
+    }
+
+    .btn-link:hover { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.45); color: white; transform: translateX(3px); }
+
+    /* ===== PROCESS ===== */
+    #process { background: var(--bg2); }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; position: relative; }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 48px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue) 30%, var(--purple) 70%, transparent);
+    }
+
+    .step { text-align: center; padding: 28px 20px; position: relative; z-index: 1; }
+
+    .step-num {
+      width: 68px; height: 68px;
+      margin: 0 auto 22px;
+      background: var(--grad); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: white;
+      box-shadow: 0 0 28px rgba(59,130,246,0.38);
+      position: relative;
+    }
+
+    .step-num::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(59,130,246,0.2); }
+    .step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+
+    .form-box, .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 38px;
+    }
+
+    .info-box { position: sticky; top: 96px; }
+    .box-title { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .box-sub { font-size: 14px; color: var(--text2); margin-bottom: 26px; }
+
+    .fg { margin-bottom: 18px; }
+
+    .fg label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
+
+    .fg input, .fg textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 14px; font-family: inherit; color: var(--text);
+      transition: all var(--t); outline: none; resize: vertical;
+    }
+
+    .fg input:focus, .fg textarea:focus { border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.05); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .fg input::placeholder, .fg textarea::placeholder { color: var(--text3); }
+    .fg textarea { min-height: 110px; }
+
+    .btn-send {
+      width: 100%;
+      background: var(--grad); color: white; border: none;
+      padding: 14px; border-radius: 11px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: inherit; letter-spacing: 0.2px;
+      transition: all var(--t);
+    }
+
+    .btn-send:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.38); }
+
+    .success-box { display: none; text-align: center; padding: 40px 16px; }
+    .success-box.show { display: block; }
+
+    .suc-icon {
+      width: 62px; height: 62px;
+      margin: 0 auto 18px;
+      background: rgba(34,197,94,0.1);
+      border: 1.5px solid rgba(34,197,94,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+    }
+
+    .success-box h4 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .success-box p { font-size: 14px; color: var(--text2); }
+
+    .tg-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      color: white; padding: 14px 24px; border-radius: 11px;
+      font-size: 15px; font-weight: 700; margin-bottom: 24px;
+      box-shadow: 0 4px 18px rgba(42,171,238,0.28);
+      transition: all var(--t);
+    }
+
+    .tg-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(42,171,238,0.4); }
+    .tg-btn svg { width: 21px; height: 21px; fill: white; flex-shrink: 0; }
+
+    .info-rows { display: flex; flex-direction: column; gap: 13px; }
+
+    .info-row {
+      display: flex; align-items: center; gap: 13px;
+      padding: 13px 14px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+
+    .iicon { width: 36px; height: 36px; background: rgba(59,130,246,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .itext .il { font-size: 10px; color: var(--text3); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+    .itext .iv { font-size: 14px; color: var(--text); font-weight: 500; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 44px 0; }
+
+    .foot-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .foot-left { display: flex; flex-direction: column; gap: 5px; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .foot-links a { font-size: 14px; color: var(--text2); transition: color var(--t); }
+    .foot-links a:hover { color: var(--blue-l); }
+
+    .foot-copy { font-size: 12px; color: var(--text3); }
+    .foot-tag { font-size: 13px; color: var(--text3); }
+
+    /* ===== FLOATING BTN ===== */
+    .float-tg {
+      position: fixed;
+      bottom: 26px; right: 26px;
+      z-index: 500;
+      display: flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      color: white; padding: 13px 20px; border-radius: 100px;
+      font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 28px rgba(42,171,238,0.38);
+      transition: all var(--t); cursor: pointer;
+    }
+
+    .float-tg svg { width: 19px; height: 19px; fill: white; }
+    .float-tg .fl { display: block; }
+    .float-tg:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 36px rgba(42,171,238,0.5); }
+
+    /* ===== CARD PREVIEW ===== */
+    .card-preview { margin-bottom: 18px; }
+
+    .demo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 8px;
+    }
+
+    .demo-label::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .preview-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      transition: transform 0.4s ease;
+      line-height: 0;
+    }
+
+    .port-card:hover .preview-wrap { transform: scale(1.05); }
+
+    .card-video {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 220px;
+    }
+
+    .preview-fallback {
+      display: none;
+      width: 100%;
+      height: 160px;
+      background: var(--bg);
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text3);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      line-height: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Prevent any element from causing horizontal scroll */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; max-width: 100%; }
+      img, video, canvas, svg { max-width: 100%; }
+    }
+
+    /* ── 768px (tablet) ── */
+    @media (max-width: 880px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .info-box { position: static; }
+      .steps::before { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      /* Pin lang-sw to the exact same vertical band as the nav-row content
+         header padding-top=16px, logo height=36px → center at 34px */
+      .lang-sw { top: 16px; height: 36px; right: 60px; padding: 2px 4px; align-items: center; }
+      .nav-row { align-items: center; }
+      .hamburger { align-items: center; }
+    }
+
+    /* ── 580px (large phone / small tablet) ── */
+    @media (max-width: 580px) {
+      /* Global spacing */
+      section { padding: 56px 0; }
+      .wrap { padding: 0 16px; }
+
+      /* Hero typography */
+      .hero-title { font-size: 36px; line-height: 1.12; }
+      .hero-sub   { font-size: 17px; margin-bottom: 28px; }
+      .hero-badge { font-size: 11px; padding: 6px 12px; margin-bottom: 20px; }
+
+      /* Hero buttons: stack full-width */
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .hero-btns .btn { width: 100%; justify-content: center; padding: 13px 20px; }
+
+      /* Stats: 2×2 grid instead of single row */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 16px;
+        margin-top: 36px;
+        padding-top: 24px;
+      }
+      .stat-n { font-size: 26px; }
+
+      /* Section headings */
+      .section-title { font-size: 24px; }
+      .section-sub   { font-size: 14px; }
+      .label-badge   { font-size: 10px; padding: 5px 12px; margin-bottom: 14px; }
+
+      /* Services cards */
+      .svc-card { padding: 20px; }
+      .svc-title { font-size: 15px; }
+
+      /* Portfolio: single column */
+      .port-grid { grid-template-columns: 1fr; }
+      .port-card { padding: 20px; }
+      .card-name { font-size: 18px; }
+
+      /* Process steps: single column, tighter */
+      .steps { grid-template-columns: 1fr; }
+      .step  { padding: 20px 12px; text-align: left; display: flex; gap: 16px; align-items: flex-start; }
+      .step-num { margin: 0; flex-shrink: 0; width: 52px; height: 52px; font-size: 18px; }
+
+      /* Contact form */
+      .form-box, .info-box { padding: 22px 16px; }
+      .box-title { font-size: 18px; }
+
+      /* Footer */
+      .foot-row   { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .foot-links { gap: 14px; flex-wrap: wrap; }
+
+      /* Floating Telegram button — icon only, smaller, lower z */
+      .float-tg .fl { display: none; }
+      .float-tg { padding: 13px; bottom: 16px; right: 16px; }
+
+      /* Lang switcher: reposition for small screens */
+      .lang-sw { top: 14px; right: 56px; padding: 3px; }
+      .lang-sw button { padding: 5px 10px; font-size: 11px; }
+    }
+
+    /* ── 375px (small phone) ── */
+    @media (max-width: 400px) {
+      .wrap { padding: 0 14px; }
+      .hero-title { font-size: 30px; }
+      .hero-badge { font-size: 10px; padding: 5px 10px; }
+      .section-title { font-size: 22px; }
+      .step-num { width: 44px; height: 44px; font-size: 16px; }
+      .svc-card, .port-card { padding: 16px; }
+      .form-box, .info-box  { padding: 18px 14px; }
+      .stat-n { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== LANG SWITCHER ===== -->
+<div class="lang-sw">
+  <button id="btnRU" class="active" onclick="setLang('ru')">RU</button>
+  <button id="btnEN" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="hdr">
+  <div class="wrap">
+    <div class="nav-row">
+      <a href="#hero" class="logo">
+        <img src="assets/logo.jpg" alt="" style="height:36px;width:auto;display:block;" />
+        <span class="logo-text">Neobotix</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services"   data-ru="Услуги"         data-en="Services">Услуги</a>
+        <a href="#portfolio"  data-ru="Кейсы"          data-en="Cases">Кейсы</a>
+        <a href="#process"    data-ru="Процесс"        data-en="Process">Процесс</a>
+        <a href="#contact" class="nav-cta" data-ru="Оставить заявку" data-en="Leave a Request">Оставить заявку</a>
+      </div>
+      <div class="hamburger" id="ham" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mob-menu" id="mobNav">
+  <a href="#services"  onclick="toggleNav()" data-ru="Услуги"          data-en="Services">Услуги</a>
+  <a href="#portfolio" onclick="toggleNav()" data-ru="Кейсы"           data-en="Cases">Кейсы</a>
+  <a href="#process"   onclick="toggleNav()" data-ru="Процесс"         data-en="Process">Процесс</a>
+  <a href="#contact"   onclick="toggleNav()" data-ru="Оставить заявку" data-en="Leave a Request">Оставить заявку</a>
+  <a href="https://t.me/ai_bots_tg" target="_blank" rel="noopener" onclick="toggleNav()"
+     data-ru="Написать менеджеру ↗" data-en="Message Manager ↗">Написать менеджеру ↗</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-grid"></div>
+    <canvas id="ptc"></canvas>
+  </div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot-green"></span>
+        <span data-ru="Принимаем новые проекты &nbsp;·&nbsp; Available now"
+              data-en="Taking new projects &nbsp;·&nbsp; Available now">Принимаем новые проекты &nbsp;·&nbsp; Available now</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-ru="Telegram-боты и<br /><span class=&quot;grad-text&quot;>AI-автоматизация</span><br />для вашего бизнеса"
+              data-en="Telegram Bots &amp;<br /><span class=&quot;grad-text&quot;>AI Automation</span><br />for Your Business"
+              data-html="true">Telegram-боты и<br /><span class="grad-text">AI-автоматизация</span><br />для вашего бизнеса</span>
+      </h1>
+      <p class="hero-sub"
+         data-ru="Создаём умных ботов и n8n-автоматизации, которые работают 24/7 — без выходных, без задержек, без лишних затрат."
+         data-en="We build smart bots and n8n automations that work 24/7 — no days off, no delays, no extra costs.">
+        Создаём умных ботов и n8n-автоматизации, которые работают 24/7 — без выходных, без задержек, без лишних затрат.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-main">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 9.18a19.79 19.79 0 01-3.07-8.67A2 2 0 012.4 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.22 6.22l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span data-ru="Оставить заявку" data-en="Leave a Request">Оставить заявку</span>
+        </a>
+        <a href="https://t.me/ai_bots_tg" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+          <span data-ru="Написать менеджеру" data-en="Message Manager">Написать менеджеру</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-n">20+</div>
+          <div class="stat-l" data-ru="Ботов запущено" data-en="Bots launched">Ботов запущено</div>
+        </div>
+        <div>
+          <div class="stat-n">24/7</div>
+          <div class="stat-l" data-ru="Работа ботов" data-en="Bot uptime">Работа ботов</div>
+        </div>
+        <div>
+          <div class="stat-n" data-ru="3 дня" data-en="3 days">3 дня</div>
+          <div class="stat-l" data-ru="Быстрый MVP" data-en="Fast MVP">Быстрый MVP</div>
+        </div>
+        <div>
+          <div class="stat-n">100%</div>
+          <div class="stat-l" data-ru="Под ключ" data-en="Turnkey">Под ключ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:52px;">
+      <div class="label-badge">⚡ <span data-ru="Услуги" data-en="Services">Услуги</span></div>
+      <h2 class="section-title" data-ru="Что мы создаём" data-en="What We Build">Что мы создаём</h2>
+      <p class="section-sub"
+         data-ru="Полный спектр решений на базе Telegram и AI для любого бизнеса"
+         data-en="Full range of Telegram and AI-powered solutions for any business">
+        Полный спектр решений на базе Telegram и AI для любого бизнеса
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="svc-card rv d1">
+        <div class="svc-icon">🤖</div>
+        <div class="svc-title" data-ru="Telegram-боты для бизнеса" data-en="Telegram Bots for Business">Telegram-боты для бизнеса</div>
+        <div class="svc-desc"
+             data-ru="CRM-боты, боты для заявок, уведомлений, поддержки клиентов и любых бизнес-процессов."
+             data-en="CRM bots, lead capture bots, notification bots, customer support and any business process automation.">
+          CRM-боты, боты для заявок, уведомлений, поддержки клиентов и любых бизнес-процессов.
+        </div>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-icon">🧠</div>
+        <div class="svc-title" data-ru="AI-чат-боты с LLM" data-en="AI Chatbots with LLM">AI-чат-боты с LLM</div>
+        <div class="svc-desc"
+             data-ru="Интеграция DeepSeek, GPT и других языковых моделей для умных диалогов и автоматических ответов."
+             data-en="Integration of DeepSeek, GPT and other language models for smart conversations and automated replies.">
+          Интеграция DeepSeek, GPT и других языковых моделей для умных диалогов и автоматических ответов.
+        </div>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-title" data-ru="Генерация изображений" data-en="Image Generation">Генерация изображений</div>
+        <div class="svc-desc"
+             data-ru="Боты с Stable Diffusion, Nano Banana и другими генераторами — создание картинок прямо в Telegram."
+             data-en="Bots with Stable Diffusion, Nano Banana and other generators — create images directly inside Telegram.">
+          Боты с Stable Diffusion, Nano Banana и другими генераторами — создание картинок прямо в Telegram.
+        </div>
+      </div>
+      <div class="svc-card rv d4">
+        <div class="svc-icon">⚙️</div>
+        <div class="svc-title" data-ru="Автоматизация на n8n" data-en="n8n Automation">Автоматизация на n8n</div>
+        <div class="svc-desc"
+             data-ru="Связываем сервисы, базы данных, API и Telegram в единый автоматизированный пайплайн."
+             data-en="We connect services, databases, APIs and Telegram into a single automated pipeline.">
+          Связываем сервисы, базы данных, API и Telegram в единый автоматизированный пайплайн.
+        </div>
+      </div>
+      <div class="svc-card rv d5">
+        <div class="svc-icon">🔧</div>
+        <div class="svc-title" data-ru="Конвертеры и утилиты" data-en="Converters &amp; Utilities">Конвертеры и утилиты</div>
+        <div class="svc-desc"
+             data-ru="Боты-инструменты: конвертация файлов, парсинг, обработка данных, скачивание медиа."
+             data-en="Tool bots: file conversion, parsing, data processing, media downloading.">
+          Боты-инструменты: конвертация файлов, парсинг, обработка данных, скачивание медиа.
+        </div>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-icon">💱</div>
+        <div class="svc-title" data-ru="Обменники и финансовые боты" data-en="Exchange &amp; Finance Bots">Обменники и финансовые боты</div>
+        <div class="svc-desc"
+             data-ru="Автоматизированные обменники с актуальными курсами, криптовалютой и платёжными шлюзами."
+             data-en="Automated exchange bots with live rates, cryptocurrency support and payment gateways.">
+          Автоматизированные обменники с актуальными курсами, криптовалютой и платёжными шлюзами.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:52px;">
+      <div class="label-badge">🚀 <span data-ru="Кейсы" data-en="Cases">Кейсы</span></div>
+      <h2 class="section-title" data-ru="Успешные кейсы" data-en="Successful Cases">Успешные кейсы</h2>
+      <p class="section-sub"
+         data-ru="Реальные боты, которые уже работают и приносят результат"
+         data-en="Real bots already live and delivering results">
+        Реальные боты, которые уже работают и приносят результат
+      </p>
+    </div>
+    <div class="port-grid">
+
+      <!-- Case 1 -->
+      <div class="port-card rv d1">
+        <div class="card-top">
+          <div class="cbadge" data-ru="AI • Генерация изображений" data-en="AI • Image Generation">AI • Генерация изображений</div>
+          <div class="tg-dot">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+          </div>
+        </div>
+        <h3 class="card-name">FastAI Bot</h3>
+        <p class="card-desc"
+           data-ru="Умный Telegram-бот с встроенной моделью DeepSeek для общения и генерации изображений через Nano Banana 2."
+           data-en="Smart Telegram bot with built-in DeepSeek model for chat and image generation via Nano Banana 2.">
+          Умный Telegram-бот с встроенной моделью DeepSeek для общения и генерации изображений через Nano Banana 2.
+        </p>
+        <ul class="feat-list">
+          <li><span class="fi">✦</span>
+            <span data-ru="DeepSeek Chat — умные ответы на любые вопросы"
+                  data-en="DeepSeek Chat — smart answers to any question">DeepSeek Chat — умные ответы на любые вопросы</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Генерация изображений Nano Banana 2"
+                  data-en="Image generation via Nano Banana 2">Генерация изображений Nano Banana 2</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Работает 24/7 без участия человека"
+                  data-en="Runs 24/7 without human intervention">Работает 24/7 без участия человека</span>
+          </li>
+        </ul>
+        <a href="https://t.me/fastai_mybot" target="_blank" rel="noopener" class="btn-link">
+          <span data-ru="Открыть бота" data-en="Open bot">Открыть бота</span>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="port-card rv d2">
+        <div class="card-top">
+          <div class="cbadge" data-ru="Утилита • Конвертер" data-en="Utility • Converter">Утилита • Конвертер</div>
+          <div class="tg-dot">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+          </div>
+        </div>
+        <h3 class="card-name">SC Find Bot</h3>
+        <div class="card-preview">
+          <div class="preview-wrap">
+            <video class="card-video" autoplay loop muted playsinline loading="lazy"
+                   style="object-fit: cover; object-position: center bottom;"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <source src="assets/gifs/scfind.MOV" type="video/mp4" />
+            </video>
+            <div class="preview-fallback">SC Find Bot</div>
+          </div>
+        </div>
+        <p class="card-desc"
+           data-ru="Бот-конвертер, который принимает ссылку из SoundCloud и отправляет MP3-файл прямо в чат."
+           data-en="Bot that accepts a SoundCloud link and sends back an MP3 file directly in chat.">
+          Бот-конвертер, который принимает ссылку из SoundCloud и отправляет MP3-файл прямо в чат.
+        </p>
+        <ul class="feat-list">
+          <li><span class="fi">✦</span>
+            <span data-ru="Просто отправь ссылку — получи MP3"
+                  data-en="Just send a link — get an MP3">Просто отправь ссылку — получи MP3</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Высокое качество аудио"
+                  data-en="High quality audio">Высокое качество аудио</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Мгновенная обработка"
+                  data-en="Instant processing">Мгновенная обработка</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="port-card rv d3">
+        <div class="card-top">
+          <div class="cbadge" data-ru="Финансы • Обменник" data-en="Finance • Exchange">Финансы • Обменник</div>
+          <div class="tg-dot">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+          </div>
+        </div>
+        <h3 class="card-name">Exchange Nha Trang</h3>
+        <div class="card-preview">
+          <div class="preview-wrap">
+            <video class="card-video" autoplay loop muted playsinline loading="lazy"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <source src="assets/gifs/exchange.MP4" type="video/mp4" />
+            </video>
+            <div class="preview-fallback">Exchange Nha Trang</div>
+          </div>
+        </div>
+        <p class="card-desc"
+           data-ru="Автоматизированный обменник USDT ↔ VND для клиентов обменного пункта в Нячанге. Удобно, быстро, безопасно."
+           data-en="Automated USDT ↔ VND exchange bot for a currency exchange office in Nha Trang. Convenient, fast, secure.">
+          Автоматизированный обменник USDT ↔ VND для клиентов обменного пункта в Нячанге. Удобно, быстро, безопасно.
+        </p>
+        <ul class="feat-list">
+          <li><span class="fi">✦</span>
+            <span data-ru="Обмен USDT на вьетнамский донг (VND)"
+                  data-en="Exchange USDT for Vietnamese Dong (VND)">Обмен USDT на вьетнамский донг (VND)</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Актуальные курсы в реальном времени"
+                  data-en="Live exchange rates in real time">Актуальные курсы в реальном времени</span>
+          </li>
+          <li><span class="fi">✦</span>
+            <span data-ru="Простой интерфейс для клиентов"
+                  data-en="Simple interface for customers">Простой интерфейс для клиентов</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;margin-bottom:52px;">
+      <div class="label-badge">📋 <span data-ru="Процесс" data-en="Process">Процесс</span></div>
+      <h2 class="section-title" data-ru="Как мы работаем" data-en="How We Work">Как мы работаем</h2>
+      <p class="section-sub" style="margin:0 auto;"
+         data-ru="От идеи до готового бота — просто и прозрачно"
+         data-en="From idea to working bot — simple and transparent">
+        От идеи до готового бота — просто и прозрачно
+      </p>
+    </div>
+    <div class="steps">
+      <div class="step rv d1">
+        <div class="step-num">1</div>
+        <div class="step-title" data-ru="Вы описываете задачу" data-en="You describe the task">Вы описываете задачу</div>
+        <div class="step-desc"
+             data-ru="Рассказываете о бизнесе, целях и требованиях. Мы задаём уточняющие вопросы."
+             data-en="Tell us about your business, goals and requirements. We ask clarifying questions.">
+          Рассказываете о бизнесе, целях и требованиях. Мы задаём уточняющие вопросы.
+        </div>
+      </div>
+      <div class="step rv d2">
+        <div class="step-num">2</div>
+        <div class="step-title" data-ru="Разрабатываем решение" data-en="We develop the solution">Разрабатываем решение</div>
+        <div class="step-desc"
+             data-ru="Пишем бота, настраиваем интеграции, разворачиваем на сервере."
+             data-en="We write the bot, configure integrations, deploy on a server.">
+          Пишем бота, настраиваем интеграции, разворачиваем на сервере.
+        </div>
+      </div>
+      <div class="step rv d3">
+        <div class="step-num">3</div>
+        <div class="step-title" data-ru="Тестирование и запуск" data-en="Testing &amp; Launch">Тестирование и запуск</div>
+        <div class="step-desc"
+             data-ru="Проверяем все сценарии, показываем вам, запускаем в работу."
+             data-en="We test all scenarios, demo to you, then go live.">
+          Проверяем все сценарии, показываем вам, запускаем в работу.
+        </div>
+      </div>
+      <div class="step rv d4">
+        <div class="step-num">4</div>
+        <div class="step-title" data-ru="Поддержка и доработки" data-en="Support &amp; Updates">Поддержка и доработки</div>
+        <div class="step-desc"
+             data-ru="Следим за стабильностью, вносим изменения по необходимости."
+             data-en="We monitor stability and make changes as needed.">
+          Следим за стабильностью, вносим изменения по необходимости.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:52px;">
+      <div class="label-badge">💬 <span data-ru="Контакты" data-en="Contact">Контакты</span></div>
+      <h2 class="section-title"
+          data-ru="Готовы обсудить<br />ваш проект?"
+          data-en="Ready to discuss<br />your project?"
+          data-html="true">Готовы обсудить<br />ваш проект?</h2>
+      <p class="section-sub"
+         data-ru="Оставьте заявку или напишите напрямую — ответим в течение часа"
+         data-en="Leave a request or message us directly — we reply within an hour">
+        Оставьте заявку или напишите напрямую — ответим в течение часа
+      </p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Form -->
+      <div class="form-box rv d1">
+        <div class="box-title" data-ru="Оставить заявку" data-en="Leave a Request">Оставить заявку</div>
+        <div class="box-sub"
+             data-ru="Опишите задачу — мы подберём оптимальное решение и ответим быстро"
+             data-en="Describe your task — we will find the best solution and reply fast">
+          Опишите задачу — мы подберём оптимальное решение и ответим быстро
+        </div>
+        <div id="cForm">
+          <div class="fg">
+            <label data-ru="Ваше имя" data-en="Your name">Ваше имя</label>
+            <input type="text" id="fi"
+                   data-placeholder-ru="Иван Иванов"
+                   data-placeholder-en="John Smith"
+                   placeholder="Иван Иванов" />
+          </div>
+          <div class="fg">
+            <label data-ru="Telegram или телефон" data-en="Telegram or phone">Telegram или телефон</label>
+            <input type="text" id="fc"
+                   data-placeholder-ru="@username или +7 999 999-99-99"
+                   data-placeholder-en="@username or +1 999 999-9999"
+                   placeholder="@username или +7 999 999-99-99" />
+          </div>
+          <div class="fg">
+            <label data-ru="Описание задачи" data-en="Describe your task">Описание задачи</label>
+            <textarea id="fd"
+                      data-placeholder-ru="Расскажите, какой бот нужен, для чего, какие функции важны..."
+                      data-placeholder-en="Tell us what bot you need, what it's for, what features matter..."
+                      placeholder="Расскажите, какой бот нужен, для чего, какие функции важны..."></textarea>
+          </div>
+          <button class="btn-send" onclick="sendForm()">
+            <span data-ru="Отправить заявку" data-en="Send Request">Отправить заявку</span>
+          </button>
+        </div>
+        <div class="success-box" id="cSuccess">
+          <div class="suc-icon">✓</div>
+          <h4 data-ru="Заявка отправлена!" data-en="Request sent!">Заявка отправлена!</h4>
+          <p data-ru="Мы получили вашу заявку и свяжемся в ближайшее время. Обычно отвечаем в течение 1 часа."
+             data-en="We received your request and will get back to you shortly. We usually reply within 1 hour.">
+            Мы получили вашу заявку и свяжемся в ближайшее время. Обычно отвечаем в течение 1 часа.
+          </p>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="info-box rv d2">
+        <div class="box-title" data-ru="Написать напрямую" data-en="Message Directly">Написать напрямую</div>
+        <div class="box-sub"
+             data-ru="Предпочитаете живое общение? Напишите нашему менеджеру прямо сейчас"
+             data-en="Prefer live communication? Message our manager right now">
+          Предпочитаете живое общение? Напишите нашему менеджеру прямо сейчас
+        </div>
+        <a href="https://t.me/ai_bots_tg" target="_blank" rel="noopener" class="tg-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+          <span data-ru="Написать в Telegram" data-en="Message on Telegram">Написать в Telegram</span>
+        </a>
+        <div class="info-rows">
+          <div class="info-row">
+            <div class="iicon">⏰</div>
+            <div class="itext">
+              <div class="il" data-ru="Время работы" data-en="Working hours">Время работы</div>
+              <div class="iv" data-ru="Пн–Вс, 9:00 – 22:00 (МСК)" data-en="Mon–Sun, 9:00 – 22:00 (MSK)">Пн–Вс, 9:00 – 22:00 (МСК)</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="iicon">⚡</div>
+            <div class="itext">
+              <div class="il" data-ru="Время ответа" data-en="Response time">Время ответа</div>
+              <div class="iv" data-ru="Обычно до 1 часа" data-en="Usually within 1 hour">Обычно до 1 часа</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="iicon">🚀</div>
+            <div class="itext">
+              <div class="il" data-ru="Старт разработки" data-en="Development start">Старт разработки</div>
+              <div class="iv" data-ru="В течение 24 часов" data-en="Within 24 hours">В течение 24 часов</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="iicon">🌐</div>
+            <div class="itext">
+              <div class="il" data-ru="Языки" data-en="Languages">Языки</div>
+              <div class="iv">Русский · English</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-left">
+        <span style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Neobotix</span>
+        <div class="foot-tag"
+             data-ru="Умные боты. Реальные результаты."
+             data-en="Smart bots. Real results.">
+          Умные боты. Реальные результаты.
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="#services"  data-ru="Услуги"   data-en="Services">Услуги</a>
+        <a href="#portfolio" data-ru="Кейсы"    data-en="Cases">Кейсы</a>
+        <a href="#process"   data-ru="Процесс"  data-en="Process">Процесс</a>
+        <a href="https://t.me/ai_bots_tg" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <div class="foot-copy"
+           data-ru="Все права защищены © 2025 Neobotix"
+           data-en="All rights reserved © 2025 Neobotix">
+        Все права защищены © 2025 Neobotix
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING BUTTON ===== -->
+<a href="https://t.me/ai_bots_tg" target="_blank" rel="noopener" class="float-tg" title="Telegram">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.01.37z"/></svg>
+  <span class="fl" data-ru="Написать в Telegram" data-en="Message us on Telegram">Написать в Telegram</span>
+</a>
+
+<script>
+  /* ===== NAV SCROLL ===== */
+  window.addEventListener('scroll', () => {
+    document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 36);
+  });
+
+  /* ===== MOBILE MENU ===== */
+  function toggleNav() {
+    document.getElementById('mobNav').classList.toggle('open');
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  function setLang(lang) {
+    localStorage.setItem('lang', lang);
+
+    // Toggle button states
+    document.getElementById('btnRU').classList.toggle('active', lang === 'ru');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+
+    // Update <html> lang attribute
+    document.documentElement.lang = lang;
+
+    // Swap all translatable text nodes
+    document.querySelectorAll('[data-ru][data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (!val) return;
+
+      // Elements flagged as HTML content (e.g. hero title with nested spans)
+      if (el.getAttribute('data-html') === 'true') {
+        // Unescape &quot; back to " for inner HTML
+        el.innerHTML = val.replace(/&quot;/g, '"');
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    // Swap placeholders (inputs / textareas)
+    document.querySelectorAll('[data-placeholder-ru][data-placeholder-en]').forEach(el => {
+      el.placeholder = el.getAttribute('data-placeholder-' + lang);
+    });
+  }
+
+  // Initialise from localStorage on page load
+  (function () {
+    const saved = localStorage.getItem('lang') || 'ru';
+    setLang(saved);
+  })();
+
+  /* ===== FORM ===== */
+  async function sendForm() {
+    const name    = document.getElementById('fi').value.trim();
+    const contact = document.getElementById('fc').value.trim();
+    const desc    = document.getElementById('fd').value.trim();
+
+    const fields = [
+      { id: 'fi', val: name },
+      { id: 'fc', val: contact },
+      { id: 'fd', val: desc }
+    ];
+
+    let valid = true;
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      if (!f.val) {
+        valid = false;
+        el.style.borderColor = 'rgba(239,68,68,0.55)';
+        el.style.boxShadow   = '0 0 0 3px rgba(239,68,68,0.1)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2500);
+      }
+    });
+
+    if (!valid) return;
+
+    const btn = document.querySelector('.btn-send');
+    const btnSpan = btn.querySelector('span');
+    const originalText = btnSpan.textContent;
+    btn.disabled = true;
+    btnSpan.textContent = '⏳ Отправка...';
+
+    try {
+      const res = await fetch('/.netlify/functions/send-telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, contact, message: desc }),
+      });
+
+      if (!res.ok) throw new Error('server error');
+
+      document.getElementById('fi').value = '';
+      document.getElementById('fc').value = '';
+      document.getElementById('fd').value = '';
+      document.getElementById('cForm').style.display = 'none';
+      document.getElementById('cSuccess').classList.add('show');
+    } catch (e) {
+      btnSpan.textContent = '❌ Ошибка отправки. Напишите нам в Telegram';
+      btn.disabled = false;
+      setTimeout(() => {
+        btnSpan.textContent = originalText;
+      }, 4000);
+    }
+  }
+
+  /* ===== PARTICLES ===== */
+  (function () {
+    const cv = document.getElementById('ptc');
+    const cx = cv.getContext('2d');
+    let pts = [];
+    let raf;
+
+    function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', () => { resize(); build(); });
+
+    function rnd(a, b) { return Math.random() * (b - a) + a; }
+
+    function Pt() {
+      this.x = rnd(0, cv.width);
+      this.y = rnd(0, cv.height);
+      this.vx = rnd(-0.25, 0.25);
+      this.vy = rnd(-0.25, 0.25);
+      this.r  = rnd(1, 2.2);
+      this.a  = rnd(0.15, 0.55);
+      this.c  = Math.random() > 0.5
+        ? `rgba(59,130,246,${this.a})`
+        : `rgba(139,92,246,${this.a})`;
+    }
+
+    Pt.prototype.tick = function () {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0) this.x = cv.width;
+      if (this.x > cv.width) this.x = 0;
+      if (this.y < 0) this.y = cv.height;
+      if (this.y > cv.height) this.y = 0;
+    };
+
+    Pt.prototype.draw = function () {
+      cx.beginPath();
+      cx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      cx.fillStyle = this.c;
+      cx.fill();
+    };
+
+    function build() {
+      const n = Math.min(Math.floor(cv.width * cv.height / 20000), 70);
+      pts = Array.from({ length: n }, () => new Pt());
+    }
+
+    function lines() {
+      const d = 115;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < d) {
+            cx.beginPath();
+            cx.moveTo(pts[i].x, pts[i].y);
+            cx.lineTo(pts[j].x, pts[j].y);
+            cx.strokeStyle = `rgba(59,130,246,${0.1 * (1 - dist / d)})`;
+            cx.lineWidth = 0.7;
+            cx.stroke();
+          }
+        }
+      }
+    }
+
+    function loop() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      pts.forEach(p => { p.tick(); p.draw(); });
+      lines();
+      raf = requestAnimationFrame(loop);
+    }
+
+    build();
+    loop();
+
+    const io = new IntersectionObserver(ents => {
+      if (ents[0].isIntersecting) { if (!raf) loop(); }
+      else { cancelAnimationFrame(raf); raf = null; }
+    });
+    io.observe(document.getElementById('hero'));
+  })();
+</script>
+</body>
+</html>
